@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | 기간 | 2026-11-13 ~ 진행 중 (5인 팀) |
-| 내 기여 | 머지된 PR **122개** (infra 71 · backend 28 · frontend 23), 아키텍처 결정 기록(ADR) **28건 중 10건** 작성 |
+| 내 기여 | 머지된 PR **191개** (infra 134 · backend 32 · frontend 25, 2026-12-21 기준), 아키텍처 결정 기록(ADR) **28건 중 10건** 작성 |
 | 원본 레포 | [point-infra](https://github.com/JWDJM/point-infra) · [point-backend](https://github.com/JWDJM/point-backend) · [point-frontend](https://github.com/JWDJM/point-frontend) |
 
 ---
