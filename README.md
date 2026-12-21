@@ -9,6 +9,12 @@
 | 내 기여 | 머지된 PR **191개** (infra 134 · backend 32 · frontend 25, 2026-12-21 기준), 아키텍처 결정 기록(ADR) **28건 중 10건** 작성 |
 | 원본 레포 | [point-infra](https://github.com/JWDJM/point-infra) · [point-backend](https://github.com/JWDJM/point-backend) · [point-frontend](https://github.com/JWDJM/point-frontend) |
 
+> **📌 시간이 없다면 이 두 문서부터**
+> 1. [아키텍처 전환 — Kafka 제거와 서비스 분리](docs/01-architecture-transition.md) — 대안을 비교해 구성요소를 줄이고, 무중단으로 서비스를 나눈 **설계 판단**
+> 2. [트러블슈팅 기록](docs/04-troubleshooting.md) — 실제 클러스터에서 만난 문제 8건과 **사람 손 없이 28분 재생성**까지의 과정
+>
+> 설계 목표를 실측으로 확인한 결과는 [7. 검증 — 부하 테스트와 DR 훈련](docs/07-validation.md) 에 있습니다.
+
 ---
 
 ## 1. 무엇을 풀어야 했나
