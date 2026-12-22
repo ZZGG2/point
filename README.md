@@ -32,8 +32,6 @@
 
 ![아키텍처](docs/images/00-overall-architecture.drawio.svg)
 
-<sub>draw.io 로 편집 가능한 SVG 입니다 (`docs/images/00-overall-architecture.drawio.svg` 를 draw.io 에서 열기).</sub>
-
 - **이벤트 판정**: event-service 가 Redis(Valkey) **Lua 스크립트 한 번**으로 마감·중복·정답·재고 차감·보상 기록을 원자 처리 → DB 락 없이 선착순 판정
 - **원장 반영**: 판정 결과를 Redis **Stream** 에 남기고 point-command 가 consumer group 으로 읽어 **멱등키**로 원장에 반영 (비동기)
 - **서비스 4개**: user-service(JWT 발급) · point-command(원장 쓰기) · point-query(조회) · event-service, 서비스별 DB 계정 (원장은 INSERT 만)
