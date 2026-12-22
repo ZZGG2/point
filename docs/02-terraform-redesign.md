@@ -79,6 +79,10 @@ runner IP 를 열어 주는 대신 **범위를 나누는 쪽**을 팀 합의로 
 - **system 만 관리형 노드그룹인 이유** — Karpenter 가 자기가 만든 노드에 뜨면, 그 노드가 회수될 때 Karpenter 도 같이 내려갑니다.
 - **Spot 은 event 만** — 상시 서비스와 모니터링은 Spot 회수로 끊기면 안 됩니다. 장애 때 모니터링까지 죽으면 원인을 볼 수 없습니다.
 
+![EKS 세부 아키텍처 (prod)](images/02-eks-architecture.drawio.svg)
+
+<sub>prod 기준 노드 풀 4개와 각 풀에 올라가는 워크로드입니다. dev 는 system + general 만 둡니다 (아래 ADR-0028).</sub>
+
 ### dev 는 측정값으로 다시 판단 (ADR-0028)
 
 dev 를 처음 올린 뒤 노드 6대가 **모두 CPU 10% 미만**이었습니다. 레플리카·requests 를 줄여도 5대였고, 남은 노드 중 event·monitoring 은 **풀이 나뉘어 있어서 생긴 노드**였습니다.

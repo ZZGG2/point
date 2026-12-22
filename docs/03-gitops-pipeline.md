@@ -4,7 +4,7 @@
 > 배포는 사람이 이미지 태그를 고치는 대신 **봇이 올린 PR 을 머지하는 것**으로 승인하고,
 > Public 레포에 **계정 ID 를 한 글자도 쓰지 않으면서** 실제 ECR 주소로 배포되게 했습니다.
 
-![배포 파이프라인](images/03-gitops-pipeline.drawio.svg)
+![CI/CD 파이프라인](images/03-cicd-pipeline.drawio.svg)
 
 <sub>팀 기반: GitHub OIDC 공급자·ECR push 역할, Terraform apply 워크플로, GCP Artifact Registry push 용 WIF 는 팀원이 구축했습니다. 이 문서는 그 위에서 제가 설계·구현한 부분입니다.</sub>
 
@@ -15,6 +15,10 @@
 - `modules/aws/argocd-bootstrap` — 30-cluster apply 한 번으로 **ArgoCD 설치 + root Application** 까지 만들고, 나머지(Karpenter·LBC·ESO·KEDA·앱)는 Git 이 채우게 했습니다. 클러스터를 새로 만들어도 사람이 `kubectl apply` 할 일이 없습니다.
 - K8s 매니페스트를 `base` → `components/aws`(dev·prod 공통) → `overlays/{aws-dev, aws-prod, gcp-dr}` 로 나누고, Application 도 환경별로 분리했습니다.
 - 동기화 순서는 sync-wave 로 관리합니다: ExternalSecret(-1) → db-migration Job(0) → Deployment·HPA(1) → HTTPRoute(2). 이 순서를 잡으며 겪은 문제는 [4번 문서](04-troubleshooting.md)에 정리했습니다.
+
+![배포 파이프라인 상세](images/03-gitops-pipeline.drawio.svg)
+
+<sub>아래 3-2 ~ 3-4 (계정 ID 주입 · bump PR · 이미지 승격)를 한 장으로 정리한 그림입니다.</sub>
 
 ## 3-2. 계정 ID 없이 실제 ECR 주소로 배포 (ADR-0027)
 
