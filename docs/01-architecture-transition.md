@@ -99,6 +99,10 @@ point-command ──XREADGROUP (consumer group, 자기 속도로 pull)──▶ 
 5. **라우팅은 경로(PathPrefix)로만** — `/api/points/use` → point-command, 나머지 `/api/points/**` → point-query. HTTP 메서드로 나누는 방법도 있었지만 **GKE Gateway 가 HTTPRoute 메서드 매칭을 지원하지 않아** DR(GCP)에서 라우팅이 깨지는 것을 확인하고 경로 방식으로 정했습니다.
 6. **서비스 간 동기 호출 0개** — 사용자 식별은 JWT `sub`, 비동기는 Redis Stream + 멱등키. 각 서비스는 공개키로 JWT 를 스스로 검증합니다.
 
+![MSA 트래픽 흐름](images/01-msa-traffic.drawio.svg)
+
+<sub>경로 기반 라우팅으로 서비스에 나뉘고, 서비스 간 동기 호출 없이 Redis Stream(①→②→③)으로만 이어집니다.</sub>
+
 ### 구현 순서 (무중단 전환)
 
 API 경로를 바꾸지 않고 **Expand → Migrate → Contract** 로 옮겼습니다.

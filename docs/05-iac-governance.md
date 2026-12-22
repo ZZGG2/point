@@ -50,6 +50,10 @@
 - 규칙은 **단순하게** — "시크릿은 사람만" 처럼 해석의 여지를 줄였습니다.
 - 모든 운영 작업은 KST 시각·등급·명령(시크릿 제외)·이유·결과를 이슈 댓글로 남깁니다. 실제 클러스터 재생성 때도 이 형식으로 기록했습니다.
 
+![작업 서버 · egress 통제](images/05-ops-workstation-egress.drawio.svg)
+
+<sub>실제 환경 작업은 작업 서버(ops-workstation)에서 합니다 — Session Manager 로만 접속하고, 외부로 나가는 통신은 DNS Firewall 허용 도메인과 443 으로 제한합니다.</sub>
+
 ## 5-4. 팀 공통 AI 규칙 운영
 
 팀원 5명이 Claude Code·Cursor·Copilot 등 서로 다른 AI 도구를 쓰면서, **AI 마다 다른 판단으로 구조·결정이 충돌**하는 문제를 막기 위한 공통 규칙(`AGENTS.md`)을 운영했습니다.
